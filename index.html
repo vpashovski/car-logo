@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#0284c7" />
+    <meta name="theme-color" content="#fff8ed" />
     <meta name="description" content="Детска игра за учене и разпознаване на автомобилни марки" />
     <title>Коли — уча марките</title>
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
@@ -24,40 +24,44 @@
     @dragstart.prevent
     class="relative h-full overflow-hidden font-sans text-kid-ink"
   >
-    <!-- ══════════ НАЧАЛЕН ЕКРАН (FR-001, FR-002) ══════════ -->
-    <main x-show="screen === 'home'" x-cloak class="flex h-full flex-col p-6">
-      <h1 class="mt-2 shrink-0 text-center text-4xl font-black text-kid-accent">
-        <span aria-hidden="true">🚗</span> Коли
-      </h1>
-
-      <!-- бутоните се вместват в оставащата височина, без да застъпват заглавието -->
-      <div class="flex min-h-0 flex-1 items-center justify-center py-4">
-        <div
-          class="grid h-full max-h-[42rem] min-h-0 w-full max-w-4xl grid-cols-1 grid-rows-3 gap-4 min-[600px]:landscape:grid-cols-3 min-[600px]:landscape:grid-rows-1"
-        >
-          <button
-            @click="go('learn')"
-            class="btn-kid card-kid min-h-0 flex-col gap-2 p-4"
-            aria-label="Учим марки"
-          >
-            <span class="text-[min(13vh,6rem)] leading-none" aria-hidden="true">📖</span>
-            <span class="text-[min(5vh,2.5rem)] font-black">Учим</span>
+    <!-- ══════════ НАЧАЛЕН ЕКРАН ══════════ -->
+    <main x-show="screen === 'home'" x-cloak class="garage-home">
+      <div class="garage-shell">
+        <header class="garage-title">
+          <h1>Коли</h1>
+          <p>Уча марките</p>
+        </header>
+        <div class="garage-scene" aria-hidden="true"></div>
+        <div class="garage-menu">
+          <button @click="go('learn')" class="btn-kid garage-tile garage-tile--learn" aria-label="Учим марки">
+            <svg class="garage-tile-icon" viewBox="0 0 72 72" aria-hidden="true" fill="none">
+              <path d="M6 17c10-4 22-4 30 3 8-7 20-7 30-3v37c-10-4-22-4-30 3-8-7-20-7-30-3Z" fill="#f7fdff" stroke="#216ba0" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M36 21v36" stroke="#f4b545" stroke-width="5"/>
+              <path d="M14 28q8-2 14 2m-14 8q8-2 14 2m16-10q6-4 14-2m-14 12q6-4 14-2" stroke="#59a9d8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span>Учим</span>
+            <span class="garage-chevron" aria-hidden="true">›</span>
           </button>
-          <button
-            @click="go('quiz')"
-            class="btn-kid card-kid min-h-0 flex-col gap-2 p-4"
-            aria-label="Познай марката"
-          >
-            <span class="text-[min(13vh,6rem)] leading-none" aria-hidden="true">❓</span>
-            <span class="text-[min(5vh,2.5rem)] font-black">Познай</span>
+          <button @click="go('quiz')" class="btn-kid garage-tile garage-tile--quiz" aria-label="Познай марката">
+            <svg class="garage-tile-icon" viewBox="0 0 72 72" aria-hidden="true" fill="none">
+              <circle cx="29" cy="30" r="22" fill="#2f5362"/>
+              <circle cx="29" cy="30" r="12" fill="#add8df"/>
+              <path d="m45 45 15 15" stroke="#ac6b1f" stroke-width="13" stroke-linecap="round"/>
+              <path d="m45 45 15 15" stroke="#ffd574" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="31" cy="30" r="17" stroke="#ffca59" stroke-width="6"/>
+              <path d="M22 30a9 9 0 0 1 9-9" stroke="#f1faf9" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span>Познай</span>
+            <span class="garage-chevron" aria-hidden="true">›</span>
           </button>
-          <button
-            @click="go('favorites')"
-            class="btn-kid card-kid min-h-0 flex-col gap-2 p-4"
-            aria-label="Любими марки"
-          >
-            <span class="text-[min(13vh,6rem)] leading-none" aria-hidden="true">❤️</span>
-            <span class="text-[min(5vh,2.5rem)] font-black">Любими</span>
+          <button @click="go('favorites')" class="btn-kid garage-tile garage-tile--favorites">
+            <svg class="garage-tile-icon" viewBox="0 0 72 72" aria-hidden="true" fill="none">
+              <path d="M12 32 36 13l24 19v27H12Z" fill="#f5c975" stroke="#ae7540" stroke-width="3"/>
+              <path d="m7 34 29-23 29 23" stroke="#dd6b50" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M36 52S22 44 24 37c1-5 9-5 12 0 3-5 11-5 12 0 2 7-12 15-12 15Z" fill="#e86553"/>
+            </svg>
+            <span>Моят гараж</span>
+            <span class="garage-chevron" aria-hidden="true">›</span>
           </button>
         </div>
       </div>
@@ -100,25 +104,26 @@
       </div>
     </main>
 
-    <!-- ══════════ РЕЖИМ „УЧИМ“ (4.2) ══════════ -->
     <main
       x-show="screen === 'learn'"
       x-cloak
       x-data="learnScreen(false)"
       @touchstart.passive="touchStart($event)"
       @touchend.passive="touchEnd($event)"
-      class="flex h-full flex-col p-4"
+      class="garage-learn flex h-full flex-col p-4"
     >
       <div class="flex items-center justify-between">
-        <button @click="go('home')" class="btn-kid w-24 text-3xl" aria-label="Начало">
-          <span aria-hidden="true">🏠</span>
+        <button @click="go('home')" class="btn-kid garage-learn-home w-24 text-3xl" aria-label="Начало">
+          <svg viewBox="0 0 24 24" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>
         </button>
         <button
           @click="toggleFav()"
-          class="btn-kid w-24 text-3xl"
+          class="btn-kid garage-learn-heart w-24 text-3xl"
           :aria-label="brand && $store.db.isFav(brand.id) ? 'Премахни от любими' : 'Добави в любими'"
         >
-          <span x-text="brand && $store.db.isFav(brand.id) ? '❤️' : '🤍'" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" class="h-8 w-8" :fill="brand && $store.db.isFav(brand.id) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 20S3 15 3 8.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 9 .5C21 15 12 20 12 20Z"/>
+          </svg>
         </button>
       </div>
 
@@ -162,10 +167,10 @@
 
       <!-- FR-013: големи бутони за навигация -->
       <!-- SVG вместо емоджи: емоджи стрелките се оцветяват различно на всяко устройство -->
-      <div x-show="items.length" class="flex items-center justify-center gap-6 pb-2 text-kid-accent">
+      <div x-show="items.length" class="garage-learn-controls flex items-center justify-center gap-6 pb-2 text-kid-accent">
         <button @click="prev()" class="btn-kid h-24 w-36" aria-label="Предишна марка">
           <svg viewBox="0 0 24 24" class="h-12 w-12 text-kid-accent" fill="currentColor" aria-hidden="true">
-            <path d="M16 4.7v14.6a1 1 0 0 1-1.6.8L5.8 12.8a1 1 0 0 1 0-1.6l8.6-7.3a1 1 0 0 1 1.6.8Z" />
+            <path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
         <button @click="speak()" class="btn-kid h-24 w-36" aria-label="Чуй името">
@@ -176,202 +181,113 @@
         </button>
         <button @click="next()" class="btn-kid h-24 w-36" aria-label="Следваща марка">
           <svg viewBox="0 0 24 24" class="h-12 w-12 text-kid-accent" fill="currentColor" aria-hidden="true">
-            <path d="M8 4.7v14.6a1 1 0 0 0 1.6.8l8.6-7.3a1 1 0 0 0 0-1.6L9.6 3.9a1 1 0 0 0-1.6.8Z" />
+            <path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
       </div>
     </main>
 
-    <!-- ══════════ РЕЖИМ „ЛЮБИМИ“ (FR-031) ══════════ -->
-    <main
-      x-show="screen === 'favorites'"
-      x-cloak
-      x-data="learnScreen(true)"
-      @touchstart.passive="touchStart($event)"
-      @touchend.passive="touchEnd($event)"
-      class="flex h-full flex-col p-4"
-    >
-      <div class="flex items-center justify-between">
-        <button @click="go('home')" class="btn-kid w-24 text-3xl" aria-label="Начало">
-          <span aria-hidden="true">🏠</span>
-        </button>
-        <button
-          x-show="brand"
-          @click="toggleFav()"
-          class="btn-kid w-24 text-3xl"
-          aria-label="Премахни от любими"
-        >
-          <span aria-hidden="true">❤️</span>
-        </button>
-      </div>
-
-      <template x-if="!items.length">
-        <div class="flex flex-1 flex-col items-center justify-center gap-6 p-6 text-center">
-          <p class="text-7xl" aria-hidden="true">🤍</p>
-          <p class="max-w-xl text-3xl font-bold text-kid-muted">
-            Още няма любими марки. Натисни сърчицето при някоя марка, за да я запазиш тук.
-          </p>
-          <button @click="go('learn')" class="btn-kid px-10 py-4 text-3xl">
-            Към Учим <span aria-hidden="true">📖</span>
+    <main x-show="screen === 'favorites'" x-cloak x-data="learnScreen(true)"
+      @touchstart.passive="touchStart($event)" @touchend.passive="touchEnd($event)"
+      class="garage-collection garage-favorites">
+      <div class="garage-collection-shell">
+        <header class="garage-collection-head">
+          <button @click="go('home')" class="btn-kid garage-home-btn" aria-label="Начало">
+            <svg viewBox="0 0 24 24" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>
           </button>
-        </div>
-      </template>
-
-      <template x-if="brand">
-        <div class="flex min-h-0 flex-1 flex-col items-center justify-center gap-3">
-          <button
-            @click="speak()"
-            class="card-kid flex h-[48vh] w-auto max-w-[82vw] items-center justify-center p-6"
-            :class="pop && 'anim-pop'"
-            aria-label="Чуй името на марката"
-          >
-            <img
-              :src="asset(brand.logo)"
-              :alt="brand.nameBg"
-              class="max-h-full max-w-full object-contain"
-              draggable="false"
-            />
+          <div class="garage-collection-heading">
+            <h2>Моят гараж</h2>
+            <p x-show="items.length"><span x-text="i + 1"></span> / <span x-text="items.length"></span></p>
+          </div>
+          <button x-show="brand" @click="toggleFav()" class="btn-kid garage-heart"
+            :aria-label="brand && $store.db.isFav(brand.id) ? 'Премахни от любими' : 'Добави в любими'"
+            :aria-pressed="brand && $store.db.isFav(brand.id)">
+            <svg viewBox="0 0 24 24" class="h-8 w-8" :fill="brand && $store.db.isFav(brand.id) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20S3 15 3 8.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 9 .5C21 15 12 20 12 20Z"/></svg>
           </button>
-          <p class="text-5xl font-black" x-text="brand.nameBg"></p>
-          <p class="text-3xl font-semibold text-kid-muted" x-text="brand.name"></p>
-        </div>
-      </template>
-
-      <!-- SVG вместо емоджи: емоджи стрелките се оцветяват различно на всяко устройство -->
-      <div x-show="items.length" class="flex items-center justify-center gap-6 pb-2 text-kid-accent">
-        <button @click="prev()" class="btn-kid h-24 w-36" aria-label="Предишна марка">
-          <svg viewBox="0 0 24 24" class="h-12 w-12 text-kid-accent" fill="currentColor" aria-hidden="true">
-            <path d="M16 4.7v14.6a1 1 0 0 1-1.6.8L5.8 12.8a1 1 0 0 1 0-1.6l8.6-7.3a1 1 0 0 1 1.6.8Z" />
-          </svg>
-        </button>
-        <button @click="speak()" class="btn-kid h-24 w-36" aria-label="Чуй името">
-          <svg viewBox="0 0 24 24" class="h-12 w-12 text-kid-accent" fill="currentColor" aria-hidden="true">
-            <path d="M3 9.5h3.8L12 5v14l-5.2-4.5H3a.8.8 0 0 1-.8-.8v-3.4a.8.8 0 0 1 .8-.8Z" />
-            <path d="M15 8.6a4.4 4.4 0 0 1 0 6.8M17.6 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </button>
-        <button @click="next()" class="btn-kid h-24 w-36" aria-label="Следваща марка">
-          <svg viewBox="0 0 24 24" class="h-12 w-12 text-kid-accent" fill="currentColor" aria-hidden="true">
-            <path d="M8 4.7v14.6a1 1 0 0 0 1.6.8l8.6-7.3a1 1 0 0 0 0-1.6L9.6 3.9a1 1 0 0 0-1.6.8Z" />
-          </svg>
-        </button>
-      </div>
-    </main>
-
-    <!-- ══════════ РЕЖИМ „ПОЗНАЙ“ (4.3) ══════════ -->
-    <main x-show="screen === 'quiz'" x-cloak x-data="quizScreen" class="flex h-full flex-col p-4">
-      <div class="flex items-center gap-3 min-[600px]:gap-4">
-        <button @click="go('home')" class="btn-kid w-16 shrink-0 text-3xl min-[600px]:w-24" aria-label="Начало">
-          <span aria-hidden="true">🏠</span>
-        </button>
-        <template x-if="target && !notEnough">
-          <button
-            @click="ask()"
-            class="btn-kid min-w-0 flex-1 justify-start gap-3 px-5 py-3 text-left"
-            aria-label="Чуй въпроса отново"
-          >
-            <svg viewBox="0 0 24 24" class="h-10 w-10 shrink-0 text-kid-accent" fill="currentColor" aria-hidden="true">
-              <path d="M3 9.5h3.8L12 5v14l-5.2-4.5H3a.8.8 0 0 1-.8-.8v-3.4a.8.8 0 0 1 .8-.8Z" />
-              <path d="M15 8.6a4.4 4.4 0 0 1 0 6.8M17.6 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            <!-- плавен размер по ширината на екрана (на таблет ≥28px — UX-002);
-                 break-words пази от щръкване при дълга единична дума -->
-            <span
-              class="min-w-0 break-words font-black leading-tight text-[clamp(1.25rem,6vw,2.25rem)]"
-              >Къде е <span x-text="target.nameBg"></span>?</span
-            >
-          </button>
+        </header>
+        <template x-if="!items.length">
+          <div class="garage-end">
+            <h3 class="text-2xl font-black">Гаражът е празен</h3>
+            <p>Натисни сърцето до някоя марка, за да я прибереш тук.</p>
+              <button @click="go('learn')" class="btn-kid garage-next">Към „Учим“</button>
+          </div>
+        </template>
+        <template x-if="brand">
+          <div class="garage-collection-content">
+            <button @click="speak()" class="btn-kid garage-brand-card" :class="pop && 'anim-pop'" aria-label="Чуй името на марката">
+              <img :src="asset(brand.logo)" :alt="brand.nameBg" draggable="false" />
+            </button>
+            <div class="garage-brand-details">
+              <div aria-live="polite">
+                <h3 x-text="brand.nameBg"></h3>
+                <p x-text="brand.name" lang="en"></p>
+              </div>
+              <div class="garage-learn-nav">
+                <button @click="prev()" class="btn-kid" aria-label="Предишна марка"><svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+                <button @click="speak()" class="btn-kid garage-listen" aria-label="Чуй името"><svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></svg><span>Чуй</span></button>
+                <button @click="next()" class="btn-kid" aria-label="Следваща марка"><svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </div>
         </template>
       </div>
+    </main>
 
-      <!-- FR-034: съобщение към родителя при < 2 активни марки -->
-      <template x-if="notEnough">
-        <div class="flex flex-1 items-center justify-center p-6 text-center">
-          <p class="max-w-2xl text-3xl font-bold text-kid-muted">
-            За играта са нужни поне две активни марки. Родител може да ги включи от настройките
-            <span aria-hidden="true">⚙️</span>
-          </p>
-        </div>
-      </template>
-
-      <template x-if="!notEnough && target">
-        <!-- 2: портрет колона / пейзаж ред; 3: същото по тройки; 4: решетка 2×2 -->
-        <div
-          class="grid min-h-0 flex-1 items-stretch gap-4 p-4"
-          :class="{
-            'portrait:grid-rows-2 landscape:grid-cols-2': options.length === 2,
-            'portrait:grid-rows-3 landscape:grid-cols-3': options.length === 3,
-            'grid-cols-2 grid-rows-2': options.length === 4
-          }"
-        >
-          <template x-for="o in options" :key="target.id + ':' + o.id">
-            <button
-              @click="pick(o)"
-              class="card-kid relative flex min-h-0 min-w-0 items-center justify-center overflow-hidden p-6"
-              :class="{
-                'ring-8 ring-kid-good !bg-kid-good-soft anim-pop': correctId === o.id,
-                'ring-8 ring-kid-bad !bg-kid-bad-soft anim-nudge': wrongId === o.id
-              }"
-              :aria-label="o.nameBg"
-            >
-              <img
-                :src="asset(o.logo)"
-                alt=""
-                aria-hidden="true"
-                class="h-full w-full object-contain"
-                draggable="false"
-              />
-              <template x-if="correctId === o.id">
-                <div
-                  class="pointer-events-none absolute inset-0 flex items-center justify-center"
-                  aria-hidden="true"
-                >
-                  <!-- зелена отметка без фон — SVG, за еднакъв цвят на всяко устройство -->
-                  <svg
-                    viewBox="0 0 24 24"
-                    class="anim-celebrate h-[min(22vw,22vh,7rem)] w-[min(22vw,22vh,7rem)] text-kid-good"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M4 12.8 9.3 18 20 6.5" />
-                  </svg>
-                </div>
-              </template>
-              <!-- FR-023: грешният отговор получава мек, ненаказателен знак -->
-              <template x-if="wrongId === o.id">
-                <div
-                  class="pointer-events-none absolute inset-0 flex items-center justify-center"
-                  aria-hidden="true"
-                >
-                  <!-- червено X без фон — SVG, огледално на отметката -->
-                  <svg
-                    viewBox="0 0 24 24"
-                    class="anim-oops h-[min(18vw,18vh,5rem)] w-[min(18vw,18vh,5rem)] text-kid-bad"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3.5"
-                    stroke-linecap="round"
-                  >
-                    <path d="M6 6l12 12M18 6 6 18" />
-                  </svg>
-                </div>
-              </template>
+    <!-- ══════════ РЕЖИМ „ПОЗНАЙ“ ══════════ -->
+    <main x-show="screen === 'quiz'" x-cloak x-data="quizScreen" class="garage-quiz">
+      <div class="garage-quiz-shell">
+        <header class="garage-quiz-head">
+          <button @click="go('home')" class="btn-kid garage-home-btn" aria-label="Начало">
+            <svg viewBox="0 0 24 24" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/>
+            </svg>
+          </button>
+          <template x-if="target && !notEnough">
+            <button @click="ask()" class="btn-kid garage-question" aria-label="Чуй въпроса отново">
+              <svg viewBox="0 0 24 24" class="h-8 w-8 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3ZM16 8a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/>
+              </svg>
+              <span>Къде е <span x-text="target.nameBg"></span>?</span>
             </button>
           </template>
-        </div>
-      </template>
+        </header>
+
+        <template x-if="notEnough">
+          <p class="garage-end">За играта са нужни поне две активни марки. Родител може да ги включи от настройките.</p>
+        </template>
+
+        <template x-if="!notEnough && target">
+          <div class="garage-round">
+            <div class="garage-answers" :data-count="options.length">
+              <template x-for="o in options" :key="target.id + ':' + o.id">
+                <button @click="pick(o)" class="garage-answer"
+                  :class="{ 'garage-answer--correct': correctId === o.id, 'garage-answer--wrong anim-nudge': wrongId === o.id }"
+                  :aria-disabled="locked"
+                  :aria-label="o.nameBg">
+                  <img :src="asset(o.logo)" alt="" aria-hidden="true" draggable="false" />
+                  <svg x-show="correctId === o.id" viewBox="0 0 24 24" class="garage-correct" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5 10 17l9-10" />
+                  </svg>
+                  <svg x-show="wrongId === o.id" viewBox="0 0 24 24" class="garage-incorrect" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                    <path d="m6 6 12 12M18 6 6 18" />
+                  </svg>
+                </button>
+              </template>
+            </div>
+
+            <p class="sr-only" role="status" x-text="correctId ? 'Верен отговор.' : wrongId ? 'Опитай пак!' : ''"></p>
+          </div>
+        </template>
+      </div>
     </main>
 
     <!-- ══════════ РОДИТЕЛСКИ ЕКРАН (4.5) ══════════ -->
-    <main x-show="screen === 'parent'" x-cloak x-data="parentScreen" class="h-full overflow-y-auto p-6">
+    <main x-show="screen === 'parent'" x-cloak x-data="parentScreen" class="garage-settings h-full overflow-y-auto p-6">
       <div class="mx-auto max-w-4xl space-y-8 pb-16">
         <header class="flex items-center justify-between">
           <h2 class="text-3xl font-black">Родителски настройки</h2>
-          <button @click="go('home')" class="btn-kid px-8 text-2xl">
-            Готово <span aria-hidden="true">✔️</span>
+          <button @click="go('home')" class="btn-kid garage-settings-done px-8 text-2xl">
+            Готово <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
           </button>
         </header>
 
@@ -388,7 +304,7 @@
               />
             </label>
           </template>
-          <div class="flex min-h-16 items-center justify-between gap-4">
+          <div class="flex min-h-16 flex-wrap items-center justify-between gap-4">
             <span class="text-xl font-semibold">Отговори в „Познай“</span>
             <div class="flex gap-2">
               <template x-for="n in [2, 3, 4]" :key="n">
@@ -432,7 +348,7 @@
         <section class="card-kid p-6">
           <h3 class="text-2xl font-bold">Марки</h3>
           <p class="mt-1 text-kid-muted">
-            Отметката включва марката в игрите (FR-032), сърчицето я слага в „Любими“.
+            Отметката включва марката в игрите (FR-032), сърчицето я прибира в „Моят гараж“.
           </p>
           <div class="mt-4 grid grid-cols-1 gap-3 min-[600px]:grid-cols-2 lg:grid-cols-3">
             <template x-for="b in brands" :key="b.id">

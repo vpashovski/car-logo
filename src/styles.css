@@ -123,3 +123,191 @@
 .no-animations .anim-oops {
   animation: none;
 }
+
+/* Цветове по роля, споделени от всички екрани. */
+:root {
+  --garage-paper: #fff8ed;
+  --garage-ink: #153048;
+  --garage-blue-ink: #1b5979;
+  --garage-blue: #d7efff;
+  --garage-mint: #d6f5e6;
+  --garage-amber: #ffebaf;
+  --garage-amber-soft: #fff0c8;
+  --garage-action: #ffd26b;
+  --garage-rose: #fce8ed;
+  --garage-rose-ink: #a42b4d;
+  --garage-success: #167746;
+  --garage-selected: #317e62;
+}
+
+/* Моят гараж: големи, различими контроли, без фиксирана височина на екрана. */
+.garage-home, .garage-quiz, .garage-favorites {
+  color: var(--garage-ink);
+  background: var(--garage-paper);
+  height: 100%;
+  overflow: auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+}
+.garage-shell { max-width: 59rem; margin-inline: auto; }
+.garage-title { padding-inline: 3.75rem; text-align: center; }
+.garage-title h1 { font-size: clamp(2.15rem, 8vw, 3.5rem); font-weight: 900; line-height: 1.05; }
+.garage-title p { font-size: clamp(1.05rem, 4vw, 1.4rem); color: #155e87; font-weight: 800; }
+.garage-scene {
+  height: clamp(5.5rem, 24svh, 13rem);
+  margin-block: 0.65rem;
+  border-radius: 1.25rem;
+  background: #cfeefe url('./art/garage-scene.svg') center 65% / cover no-repeat;
+}
+.garage-menu { display: grid; gap: clamp(0.55rem, 1.5vw, 0.9rem); }
+.garage-tile {
+  min-height: clamp(4.5rem, 13svh, 7rem);
+  justify-content: flex-start;
+  padding: 0.55rem clamp(0.75rem, 4vw, 1.45rem);
+  border: 2px solid color-mix(in srgb, currentColor 12%, transparent);
+  font-size: clamp(1.45rem, 6vw, 2.45rem);
+  font-weight: 900;
+  gap: clamp(0.65rem, 3vw, 1.25rem);
+  color: var(--garage-ink);
+  line-height: 1.12;
+  text-align: left;
+}
+.garage-tile--learn { background: var(--garage-blue); }
+.garage-tile--quiz { background: var(--garage-mint); }
+.garage-tile--favorites { background: var(--garage-amber); min-height: 4rem; }
+.garage-tile-icon { width: clamp(2.55rem, 11vw, 4.25rem); height: auto; flex: none; }
+.garage-chevron { margin-left: auto; line-height: 1; }
+.garage-home .btn-kid:focus-visible, .garage-quiz .btn-kid:focus-visible,
+.garage-answer:focus-visible { outline: 3px solid #185786; outline-offset: 3px; }
+@media (min-width: 44rem) {
+  .garage-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .garage-tile--favorites { grid-column: 1 / -1; }
+  .garage-tile { justify-content: center; text-align: center; }
+  .garage-chevron { display: none; }
+}
+@media (max-height: 34rem) {
+  .garage-scene { height: clamp(3.75rem, 19svh, 6.25rem); }
+  .garage-tile { min-height: 4rem; }
+}
+
+.garage-quiz-shell { display: flex; flex-direction: column; min-height: 100%; max-width: 62rem; margin-inline: auto; }
+.garage-quiz-head { display: flex; align-items: stretch; gap: 0.6rem; }
+.garage-home-btn { color: #155e87; flex: none; }
+.garage-question {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  padding: 0.45rem 0.75rem;
+  color: var(--garage-ink);
+  text-align: left;
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.garage-question svg { color: #155e87; }
+.garage-round { flex: 1; display: flex; flex-direction: column; padding-top: clamp(0.8rem, 2.2svh, 1.15rem); }
+.garage-answers { flex: 1; display: grid; grid-auto-rows: minmax(5rem, 1fr); gap: clamp(0.75rem, 2svh, 1.1rem); }
+.garage-answers[data-count='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.garage-answer {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 3px solid #d9e8e4;
+  border-radius: 1.55rem;
+  box-shadow: 0 3px 0 #e5eeea;
+  padding: 0.55rem 1rem;
+}
+.garage-answer img { width: min(100%, 22rem); height: clamp(3.75rem, 20svh, 15rem); object-fit: contain; }
+.garage-answers[data-count='3'] img, .garage-answers[data-count='4'] img { height: clamp(3.75rem, 14svh, 11rem); }
+.garage-answer--correct { border-color: #3aab6d; }
+.garage-correct { position: absolute; top: 0.35rem; right: 0.35rem; width: 2rem; height: 2rem; padding: 0.3rem; background: var(--garage-success); color: #fff; border-radius: 50%; }
+.garage-next { color: #382706; background: var(--garage-action); padding-inline: 1.5rem; font-size: clamp(1.15rem, 4vw, 1.7rem); }
+.garage-end { max-width: 36rem; margin: auto; padding: 1rem; text-align: center; display: grid; gap: 0.85rem; }
+@media (min-width: 36rem) and (orientation: landscape) {
+  .garage-answers[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .garage-answers[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.garage-collection {
+  color: var(--garage-ink);
+  background: var(--garage-paper);
+  height: 100%;
+  overflow: auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.85rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+}
+.garage-collection-shell { max-width: 62rem; min-height: 100%; margin-inline: auto; display: flex; flex-direction: column; gap: 0.75rem; }
+.garage-collection-head { display: grid; grid-template-columns: 4rem minmax(0, 1fr) 4rem; align-items: center; gap: 0.65rem; }
+.garage-collection-heading { text-align: center; }
+.garage-collection-heading h2 { font-size: clamp(1.5rem, 6vw, 2.4rem); font-weight: 900; line-height: 1.15; }
+.garage-collection-heading p { color: #305b73; font-weight: 800; font-variant-numeric: tabular-nums; }
+.garage-heart { color: var(--garage-rose-ink); }
+.garage-heart[aria-pressed="true"] { background: #ffe4e8; }
+.garage-collection-content { flex: 1; display: grid; grid-template-rows: minmax(11rem, 1fr) auto; gap: 0.75rem; max-width: 42rem; width: 100%; align-self: center; }
+.garage-brand-card { min-width: 0; min-height: 11rem; background: #fff; border: 3px solid #cfe7f3; padding: 1rem; }
+.garage-favorites .garage-brand-card { border-color: #efdb9e; }
+.garage-brand-card img { object-fit: contain; width: min(94%, 27rem); height: clamp(6rem, 34svh, 24rem); }
+.garage-brand-details { text-align: center; display: grid; align-content: center; gap: 0.75rem; padding: 0.25rem 0 0.45rem; }
+.garage-brand-details h3 { font-size: clamp(1.75rem, 8vw, 3.25rem); font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; }
+.garage-brand-details p { color: #305b73; font-size: clamp(1.1rem, 4.5vw, 1.6rem); font-weight: 750; overflow-wrap: anywhere; }
+.garage-learn-nav { display: flex; gap: clamp(0.35rem, 2vw, 0.7rem); justify-content: center; color: #155e87; }
+.garage-learn-nav .garage-listen { padding-inline: clamp(0.6rem, 4vw, 1.2rem); background: var(--garage-blue); }
+@media (min-width: 44rem) and (orientation: landscape) {
+  .garage-favorites .garage-collection-content { max-width: none; grid-template-rows: none; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 1.35rem; }
+  .garage-favorites .garage-brand-card { min-height: min(56svh, 32rem); }
+}
+/* „Учим“ и настройките запазват съществуващата подредба. */
+.garage-learn, .garage-settings { background: var(--garage-paper); color: var(--garage-ink); }
+.garage-learn .card-kid { border: 2px solid #cfe7f3; }
+.garage-learn-controls .btn-kid:nth-child(2),
+.garage-settings-done { background: var(--garage-blue); }
+.garage-settings .card-kid { border: 1px solid #e6edf2; }
+.garage-settings .btn-kid[aria-pressed="true"] { --color-kid-accent: var(--garage-selected); --color-kid-accent-soft: var(--garage-mint); }
+.garage-settings :is(.btn-kid,.toggle-kid):focus-visible,
+.garage-collection .btn-kid:focus-visible,
+.garage-learn .btn-kid:focus-visible { outline: 3px solid #185786; outline-offset: 3px; }
+
+/* Същата подредба, по-ясни икони и цветови роли. */
+.garage-learn { --color-kid-accent: var(--garage-blue-ink); }
+.garage-learn .card-kid { box-shadow: 0 5px 0 #e2edf1; }
+.garage-learn .garage-learn-home { color: var(--garage-blue-ink); background: #e2f2fc; }
+.garage-learn .garage-learn-heart { color: var(--garage-rose-ink); background: var(--garage-rose); }
+.garage-learn-controls .btn-kid { background: var(--garage-amber-soft); box-shadow: 0 4px 0 #e8d9ad; }
+.garage-learn-controls .btn-kid:nth-child(2) { background: #cdeff8; box-shadow: 0 4px 0 #a9d8e6; }
+.garage-learn-controls .btn-kid:nth-child(2) svg { color: #185675; }
+.garage-settings { --color-kid-accent: #216786; }
+.garage-settings .card-kid { box-shadow: 0 4px 0 #dce8ed; }
+.garage-settings .card-kid h3 { color: #215b79; }
+.garage-settings .garage-settings-done { color: #1b5844; background: var(--garage-mint); box-shadow: 0 4px 0 #b6e0cb; }
+
+.garage-quiz .garage-home-btn, .garage-collection .garage-home-btn {
+  color: var(--garage-blue-ink);
+  background: var(--garage-blue);
+}
+.garage-quiz .garage-question { background: #e9f6ff; border: 2px solid #c7e4f4; color: var(--garage-ink); }
+.garage-quiz .garage-question svg { color: var(--garage-blue-ink); }
+.garage-answer--correct { border-color: var(--garage-selected); background: #f9fffb; }
+.garage-answer--wrong { border-color: #bf3d52; background: #fff0f2; }
+.garage-incorrect {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.3rem;
+  background: #b92b43;
+  color: #fff;
+  border-radius: 50%;
+}
+.garage-next { box-shadow: 0 4px 0 #e6b74e; }
+.garage-favorites .garage-collection-heading h2 {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  border-radius: 1rem;
+  background: var(--garage-amber-soft);
+  padding: 0.2rem 0.45rem;
+}
+.garage-favorites .garage-heart { color: var(--garage-rose-ink); background: var(--garage-rose); }
+.garage-learn-nav .btn-kid:not(.garage-listen) { color: var(--garage-blue-ink); background: var(--garage-amber-soft); }
+.garage-learn-nav .garage-listen { color: var(--garage-blue-ink); }
